@@ -6,20 +6,20 @@ library(DESeq2)
 library(umap)
 
 #Source functions and some packages (Seurat etc...)
-source("mystore/cartdata/scripts/CarT_project_functions.R")
+source("~/mystore/cartdata/scripts/CarT_project_functions.R")
 
 #Plot properly
 options(bitmapType="cairo") 
 
 #Load in data 
-T_cells <-  LoadSeuratRds("./mystore/cartdata/data/tcell_deseqdat_singlets.rds")
+T_cells <-  LoadSeuratRds("~/mystore/cartdata/data/tcell_deseqdat_singlets.rds")
 T_cells$day = factor(T_cells$day, levels = c("D7", "D13"))
 T_cells$CAR_pred = factor(T_cells$CAR_pred)
 
 
 #Look at top 50 genes
 #Load in gene set from paper: 
-importantGenes <- read.csv("mystore/cartdata/data/importantGenesWithDetails.csv", header = F)
+importantGenes <- read.csv("~/mystore/cartdata/data/importantGenesWithDetails.csv", header = F)
 colnames(importantGenes) <- c("gene", "CD", "type")
 importantGenes <- importantGenes[with(importantGenes, order(CD, type)), ]
 

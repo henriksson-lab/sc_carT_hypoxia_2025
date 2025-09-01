@@ -13,7 +13,7 @@ library(caret)
 options(bitmapType="cairo") 
 
 # Load Seurat object for training model
-tcell <- LoadSeuratRds("/pfs/stor10/users/home/m/mb223/mystore/cartdata/tcelldata.ccreg.Rdata")
+tcell <- LoadSeuratRds("~/mystore/cartdata/tcelldata.ccreg.Rdata")
 
 # Visualize gene markers
 FeaturePlot(tcell, features = c("CD4", "CD8A"))
@@ -126,8 +126,5 @@ dev.off()
 tcell.ccreg <- AddMetaData(tcell.ccreg, metadata = df$tcell_pred, col.name = "CD4CD8_Pred")
 
 # Save updated object
-SaveSeuratRds(tcell.ccreg, file = "/pfs/stor10/users/home/a/awallin/ondemand/wallin/tcell_pred1.Rdata")
-
-#
-
+SaveSeuratRds(tcell.ccreg, file = "~/mystore/cartdata/tcell_pred1.Rdata")
 

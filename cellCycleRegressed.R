@@ -1,5 +1,5 @@
 #Source functions and packages
-source("mystore/cartdata/scripts/CarT_project_functions.R") #If this fails can check the IfLoadingSeuratCrashesR script
+source("~/mystore/cartdata/scripts/CarT_project_functions.R") #If this fails can check the IfLoadingSeuratCrashesR script
 library(gprofiler2)
 library(tibble)
 
@@ -7,10 +7,10 @@ library(tibble)
 options(bitmapType="cairo") 
 
 #Load data from beginning (created in donor_analysis script)
-T_cells <-  LoadSeuratRds("./mystore/cartdata/data/tcell_deseqdat_singlets.rds")
+T_cells <-  LoadSeuratRds("~/mystore/cartdata/data/tcell_deseqdat_singlets.rds")
 
 #Load t cells with cell cycle already regressed out
-T_cells_noCC <- LoadSeuratRds('mystore/cartdata/data/T_cells_noCC.rds')
+T_cells_noCC <- LoadSeuratRds('~/mystore/cartdata/data/T_cells_noCC.rds')
 
 #### Regress out cell cycle ####
 #Cell cycle genes

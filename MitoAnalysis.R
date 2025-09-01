@@ -3,13 +3,13 @@ library(scran)
 library(Hmisc)
 
 #Source fucntions 
-source("mystore/cartdata/scripts/CarT_project_functions.R")
+source("~/mystore/cartdata/scripts/CarT_project_functions.R")
 
 #Make plotting work 
 options(bitmapType="cairo") 
 
 #Load data
-T_cells_noCC <- LoadSeuratRds('mystore/cartdata/data/T_cells_noCC.rds')
+T_cells_noCC <- LoadSeuratRds('~/mystore/cartdata/data/T_cells_noCC.rds')
 
 MT_genes <- rownames(T_cells_noCC[['RNA']]$counts)[grep('^MT-', rownames(T_cells_noCC[['RNA']]$counts))]
 genesOfInterest <- VariableFeatures(T_cells_noCC)
@@ -33,7 +33,7 @@ mitoCor_df$pVal <- mitoCor_df$pVal * nrow(mitoCor_df)
 mitoCor_df <- mitoCor_df[-1,]
 mitoCor_df$gene <- rownames(mitoCor_df)
 mitoCor_df$absoluteCor <- abs(mitoCor_df$cor)
-mitoCor_df[order(mitoCor_df$absoluteCor, decreasing = TRUE),] %>% write.csv(file = 'mystore/cartdata/data/mitoCors.csv')
+mitoCor_df[order(mitoCor_df$absoluteCor, decreasing = TRUE),] %>% write.csv(file = '~/mystore/cartdata/data/mitoCors.csv')
 
 #Set gene to factor to determine plotting order
 #Saving plot 7x3

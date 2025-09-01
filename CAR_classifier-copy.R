@@ -15,7 +15,7 @@ library(SHAPforxgboost)
 options(bitmapType="cairo") 
 
 # Load Seurat object containing predicted T cell types
-tcell <- LoadSeuratRds("/pfs/stor10/users/home/m/mb223/mystore/cartdata/tcell_pred1.Rdata")
+tcell <- LoadSeuratRds("~/mystore/cartdata/tcell_pred1.Rdata")
 
 # Fetch CAR data
 df2 <- FetchData(tcell, vars = "detect_CAR") 
@@ -121,4 +121,5 @@ tcell <- AddMetaData(tcell, metadata = df2$CAR_pred, col.name = "CAR_Pred")
 # head(tcell@meta.data)
 
 # Save updated Seurat object
-SaveSeuratRds(tcell, file = "/pfs/stor10/users/home/a/awallin/ondemand/wallin/tcell_pred2.Rdata")
+SaveSeuratRds(tcell, file = "~/mystore/cartdata/tcell_pred2.Rdata")
+

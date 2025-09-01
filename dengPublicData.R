@@ -6,27 +6,27 @@ library(tidyr)
 library(ggrepel)
 
 #Source fucntions
-source("mystore/cartdata/scripts/CarT_project_functions.R")
+source("~/mystore/cartdata/scripts/CarT_project_functions.R")
 
 #Make plotting work properly
 options(bitmapType="cairo")
 
 #Load in integrated data (can start around line 290 with this data to skip preprocessing)
-dengDatInt <- LoadSeuratRds("mystore/cartdata/data/publicDengDatIntegrated.rds")
+dengDatInt <- LoadSeuratRds("~/mystore/cartdata/data/publicDengDatIntegrated.rds")
 
 #Read in cap id dat
-dengDatCapInt <- LoadSeuratRds('mystore/cartdata/publicData/dengDatCapInt.rds')
+dengDatCapInt <- LoadSeuratRds('~/mystore/cartdata/publicData/dengDatCapInt.rds')
 
 #Read in data and metadata from Characteristics of anti-CD19 CAR T cell infusion products associated with
 #efficacy and toxicity in patients with large B cell lymphomas https://www.nature.com/articles/s41591-020-1061-7#data-availability
 
-dengMeta <- read_csv("mystore/cartdata/publicData/dengMetaData.csv")
+dengMeta <- read_csv("~/mystore/cartdata/publicData/dengMetaData.csv")
 colnames(dengMeta) = dengMeta[2,]
 dengMeta <- dengMeta[-c(1,2),]
 
 
 
-DengFiles <- paste0('mystore/cartdata/publicData/singleCellData/', list.files('mystore/cartdata/publicData/singleCellData/'))
+DengFiles <- paste0('~/mystore/cartdata/publicData/singleCellData/', list.files('~/mystore/cartdata/publicData/singleCellData/'))
 
 dengDat <- lapply(DengFiles, FUN = function(x){
   Read10X(data.dir = x)
@@ -97,7 +97,7 @@ DimPlot(dengDatInt)
 #Subset to 24 samples (other 16 are just used for IACs validation)
 
 #Follow same steps with capid data
-DengCapFiles <- paste0('mystore/cartdata/publicData/capIdData/', list.files('mystore/cartdata/publicData/capIdData/'))
+DengCapFiles <- paste0('~/mystore/cartdata/publicData/capIdData/', list.files('~/mystore/cartdata/publicData/capIdData/'))
 DengCapFiles <- DengCapFiles[1:24]
 
 dengCapDat <- lapply(DengCapFiles, FUN = function(x){
@@ -304,7 +304,7 @@ VlnPlot(dengDatInt, features = 'CD8A', pt.size = 0)
 
 
 #### Begin integration of our data w Deng ####
-T_cells_noCC <- LoadSeuratRds('mystore/cartdata/data/T_cells_noCC.rds')
+T_cells_noCC <- LoadSeuratRds('~/mystore/cartdata/data/T_cells_noCC.rds')
 
 #Transfer labels
 cellType.anchors <- FindTransferAnchors(reference = dengDatInt, query = T_cells_noCC, dims = 1:30)
@@ -446,11 +446,11 @@ combinedMarkers <- left_join(as.data.frame(cr_vs_prpd_cd4), as.data.frame(NN_vs_
 
 
 #Cross reference DEG's from our data with Deng's genes comparing response and reactions
-CD4_CR_vs_PRPD_deng <- read_csv("mystore/cartdata/publicData/CD4_CR_vs_PRPD_deng.csv")
+CD4_CR_vs_PRPD_deng <- read_csv("~/mystore/cartdata/publicData/CD4_CR_vs_PRPD_deng.csv")
 colnames(CD4_CR_vs_PRPD_deng) <- as.character(CD4_CR_vs_PRPD_deng[3,])
 CD4_CR_vs_PRPD_deng <- CD4_CR_vs_PRPD_deng[4:nrow(CD4_CR_vs_PRPD_deng),]
 
-CD8_CR_vs_PRPD_deng <- read_csv("mystore/cartdata/publicData/CD8_CR_vs_PRPD_deng.csv")
+CD8_CR_vs_PRPD_deng <- read_csv("~/mystore/cartdata/publicData/CD8_CR_vs_PRPD_deng.csv")
 colnames(CD8_CR_vs_PRPD_deng) <- as.character(CD8_CR_vs_PRPD_deng[3,])
 CD8_CR_vs_PRPD_deng <- CD8_CR_vs_PRPD_deng[4:nrow(CD8_CR_vs_PRPD_deng),]
 
@@ -471,13 +471,13 @@ VlnPlot(dengDatInt, group.by = 'X3mo.PET.CT', features = 'GPI', pt.size = 0, ass
   ggtitle('GPI Deng Data')
 
 #Look at ICANS and CRS associated genes
-ICANS_deng <- read_csv("mystore/cartdata/publicData/IcansAssociatedGenesDeng.csv")
+ICANS_deng <- read_csv("~/mystore/cartdata/publicData/IcansAssociatedGenesDeng.csv")
 colnames(ICANS_deng) <- as.character(ICANS_deng[3,])
 ICANS_deng <- ICANS_deng[4:nrow(ICANS_deng),]
 
 intersect(names(mostCommonHHNNGenes), ICANS_deng$Gene)
 
-CRS_deng <- read_csv("mystore/cartdata/publicData/CRSHighVsLowGenesDeng.csv")
+CRS_deng <- read_csv("~/mystore/cartdata/publicData/CRSHighVsLowGenesDeng.csv")
 colnames(CRS_deng) <- as.character(CRS_deng[3,])
 CRS_deng <- CRS_deng[4:nrow(CRS_deng),]
 

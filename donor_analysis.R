@@ -15,21 +15,21 @@ library(gridExtra)
 options(bitmapType="cairo") 
 
 #Load in some functions for project
-source("mystore/cartdata/scripts/CarT_project_functions.R")
+source("~/mystore/cartdata/scripts/CarT_project_functions.R")
 
 #Load here to run everything from the beginning
-adata <- LoadSeuratRds("/proj/nobackup/hpc2nstor2024-027/cart/allcount_andvirus.Rdata")
+adata <- LoadSeuratRds("~/mystore/cart/allcount_andvirus.Rdata")
 adata$cell = rownames(adata[[]])
 
 #Load here to read in t cells with doublets still present
-tCell_adata <- LoadSeuratRds("./mystore/cartdata/data/tCell_adata_with_doublets.rds")
+tCell_adata <- LoadSeuratRds("~/mystore/cartdata/data/tCell_adata_with_doublets.rds")
 
 #Load here for t cells with only singlets (vireo and scdblfinder used), and  no d0 hypoxia groups. 
-deseqDat <- LoadSeuratRds("./mystore/cartdata/data/tcell_deseqdat_singlets.rds")
+deseqDat <- LoadSeuratRds("~/mystore/cartdata/data/tcell_deseqdat_singlets.rds")
 
 #### Label Donors ####
 #Load in donor id for four donors
-DonorIDs_four <- read.delim("/pfs/stor10/users/home/m/mb223/mystore/dataset/241211_cart_parse/cellSNPFiles/vireoOutFour/donor_ids.tsv", 
+DonorIDs_four <- read.delim("~/mystore/dataset/241211_cart_parse/cellSNPFiles/vireoOutFour/donor_ids.tsv", 
                        row.names=NULL)
 
 #Match donor ids with R row names (shouldn't be necessary for actual data

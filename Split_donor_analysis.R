@@ -13,22 +13,22 @@ library(hgu95av2.db)
 library(tidyr)
 
 #Source fucntions
-source("mystore/cartdata/scripts/CarT_project_functions.R")
+source("~/mystore/cartdata/scripts/CarT_project_functions.R")
 
 #Make UMAPs plot properly
 options(bitmapType="cairo") 
 
-T_cells <- LoadSeuratRds("./mystore/cartdata/data/tcell_deseqdat_singlets.rds")
+T_cells <- LoadSeuratRds("~/mystore/cartdata/data/tcell_deseqdat_singlets.rds")
 
-T_cells_noCC <- LoadSeuratRds('mystore/cartdata/data/T_cells_noCC.rds')
+T_cells_noCC <- LoadSeuratRds('~/mystore/cartdata/data/T_cells_noCC.rds')
 
 #Machine learning approach to distinguish CD4 and 8 cells. Model creation is in
 #CD4CD8_classifier.R. 
 
 #car_classifier <- xgb.load("mystore/cartdata/data/car_classifier.model")
 #CAR_genes <- readRDS("mystore/cartdata/data/CAR_classifier_variableGenes.rds")
-CDClassifier <- xgb.load("mystore/cartdata/data/CD_classifier.model")
-CD4CD8_genes <- readRDS("mystore/cartdata/data/CD4CD8Classifier_variableGenes.rds")
+CDClassifier <- xgb.load("~/mystore/cartdata/data/CD_classifier.model")
+CD4CD8_genes <- readRDS("~/mystore/cartdata/data/CD4CD8Classifier_variableGenes.rds")
 
 #Use claaifiers to assign CD4/CD8
 ematCD <- FetchData(T_cells, vars = CD4CD8_genes)
@@ -83,31 +83,31 @@ T_cells <- AddModuleScore(T_cells, features = list(class1), name = 'HLA_class1_'
 T_cells <- AddModuleScore(T_cells, features = list(class2_present), name = 'HLA_class2_')
 
 #Create HLA plots. can turn this into loop
-pdf('/pfs/stor10/users/home/m/mb223/mystore/cartdata/Plots/HLA_class_plots/HLA_1_CAR.pdf', width = 8, height = 5)
+pdf('~/mystore/cartdata/Plots/HLA_class_plots/HLA_1_CAR.pdf', width = 8, height = 5)
 VlnPlot(T_cells, 'HLA_class1_1', group.by = 'CAR', pt.size = 0) + ggtitle('HLA Class 1')
 #labs(caption = paste('Class 1 genes:', paste(class1, collapse = ' ')))
 #theme(plot.caption=element_text(color="#BA6A00", size = 13))
 dev.off()
 
-pdf('/pfs/stor10/users/home/m/mb223/mystore/cartdata/Plots/HLA_class_plots/HLA_1_Hypoxia.pdf', width = 8, height = 5)
+pdf('~/mystore/cartdata/Plots/HLA_class_plots/HLA_1_Hypoxia.pdf', width = 8, height = 5)
 VlnPlot(T_cells, 'HLA_class1_1', group.by = 'hypoxia',  pt.size = 0)+ ggtitle('HLA Class 1')
 # labs(caption = paste('Class 1 genes:', paste(class1, collapse = ' ')))+
 #heme(plot.caption=element_text(color="#BA6A00"))
 dev.off()
 
-pdf('/pfs/stor10/users/home/m/mb223/mystore/cartdata/Plots/HLA_class_plots/HLA_2_CAR.pdf', width = 8, height = 5)
+pdf('~/mystore/cartdata/Plots/HLA_class_plots/HLA_2_CAR.pdf', width = 8, height = 5)
 VlnPlot(T_cells, 'HLA_class2_1', group.by = 'CAR',  pt.size = 0)+ ggtitle('HLA Class 2')
 dev.off()
 
-pdf('/pfs/stor10/users/home/m/mb223/mystore/cartdata/Plots/HLA_class_plots/HLA_2_Hypoxia.pdf', width = 8, height = 5)
+pdf('~/mystore/cartdata/Plots/HLA_class_plots/HLA_2_Hypoxia.pdf', width = 8, height = 5)
 VlnPlot(T_cells, 'HLA_class2_1', group.by = 'hypoxia',  pt.size = 0)+ ggtitle('HLA Class 2')
 dev.off()
 
-pdf('/pfs/stor10/users/home/m/mb223/mystore/cartdata/Plots/HLA_class_plots/HLA_1_CD.pdf', width = 8, height = 5)
+pdf('~/mystore/cartdata/Plots/HLA_class_plots/HLA_1_CD.pdf', width = 8, height = 5)
 VlnPlot(T_cells, 'HLA_class1_1', group.by = 'CD_pred', pt.size = 0) + ggtitle('HLA Class 1')
 dev.off()
 
-pdf('/pfs/stor10/users/home/m/mb223/mystore/cartdata/Plots/HLA_class_plots/HLA_2_CD.pdf', width = 8, height = 5)
+pdf('~/mystore/cartdata/Plots/HLA_class_plots/HLA_2_CD.pdf', width = 8, height = 5)
 VlnPlot(T_cells, 'HLA_class2_1', group.by = 'CD_pred', pt.size = 0) + ggtitle('HLA Class 2')
 dev.off()
 

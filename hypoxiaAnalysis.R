@@ -12,7 +12,7 @@ library(SeuratDisk)
 options(bitmapType="cairo")
 
 #Run cellCycleRegressed.R script to get T_cells_noCC or read in:
-T_cells_noCC <- LoadSeuratRds('mystore/cartdata/data/T_cells_noCC.rds')
+T_cells_noCC <- LoadSeuratRds('~/mystore/cartdata/data/T_cells_noCC.rds')
 DimPlot(T_cells_noCC, group.by = "Phase")
 
 #Summary look
@@ -81,7 +81,7 @@ day13_CD8_bulk <- DESeq(day13_CD8_bulk)
 res_cd4_7 <- lfcShrink(day7_CD4_bulk, coef="hypoxia_NN_vs_HH", type="apeglm")
 cd4_7_NNHH_D <- nrow(res_cd4_7 %>% as.data.frame() %>% filter(padj < 0.01)) #2279
 res_cd4_7[order(res_cd4_7$padj),]  %>% as.data.frame() %>% head(n = 1000) %>% 
-  write.csv(., './mystore/cartdata/data/HypoxiaDEGLists/CD4_day7_NNvsHH.csv')
+  write.csv(., '~/mystore/cartdata/data/HypoxiaDEGLists/CD4_day7_NNvsHH.csv')
 
 EnhancedVolcano(res_cd4_7,
                 lab = rownames(res_cd4_7),
@@ -92,7 +92,7 @@ EnhancedVolcano(res_cd4_7,
 res_cd4_13 <- lfcShrink(day13_CD4_bulk, coef="hypoxia_NN_vs_HH", type="apeglm")
 cd4_13_NNHH <- nrow(res_cd4_13 %>% as.data.frame() %>% filter(padj < 0.01)) #1321
 res_cd4_13[order(res_cd4_13$padj),]  %>% as.data.frame() %>% head(n = 1000) %>% 
-  write.csv(., './mystore/cartdata/data/HypoxiaDEGLists/CD4_day13_NNvsHH.csv')
+  write.csv(., '~/mystore/cartdata/data/HypoxiaDEGLists/CD4_day13_NNvsHH.csv')
 
 EnhancedVolcano(res_cd4_13,
                 lab = rownames(res_cd4_13),
@@ -103,7 +103,7 @@ EnhancedVolcano(res_cd4_13,
 res_cd8_7 <- lfcShrink(day7_CD8_bulk, coef="hypoxia_NN_vs_HH", type="apeglm")
 cd8_7_NNHH <- nrow(res_cd8_7 %>% as.data.frame() %>% filter(padj < 0.01)) #2326
 res_cd8_7[order(res_cd8_7$padj),]  %>% as.data.frame() %>% head(n = 1000) %>% 
-  write.csv(., './mystore/cartdata/data/HypoxiaDEGLists/CD8_day7_NNvsHH.csv')
+  write.csv(., '~/mystore/cartdata/data/HypoxiaDEGLists/CD8_day7_NNvsHH.csv')
 
 EnhancedVolcano(res_cd8_7,
                 lab = rownames(res_cd8_7),
@@ -114,7 +114,7 @@ EnhancedVolcano(res_cd8_7,
 res_cd8_13 <- lfcShrink(day13_CD8_bulk, coef="hypoxia_NN_vs_HH", type="apeglm")
 cd8_13_NNHH <- nrow(res_cd8_13 %>% as.data.frame() %>% filter(padj < 0.01)) #1393
 res_cd8_13[order(res_cd8_13$padj),]  %>% as.data.frame() %>% head(n = 1000) %>% 
-  write.csv(., './mystore/cartdata/data/HypoxiaDEGLists/CD8_day13_NNvsHH.csv')
+  write.csv(., '~/mystore/cartdata/data/HypoxiaDEGLists/CD8_day13_NNvsHH.csv')
 
 EnhancedVolcano(res_cd8_13,
                 lab = rownames(res_cd8_13),
@@ -126,7 +126,7 @@ EnhancedVolcano(res_cd8_13,
 res_cd4_13_HHNH <- lfcShrink(day13_CD4_bulk, coef="hypoxia_HH_vs_NH", type="apeglm")
 cd4_13_HHNH <- nrow(res_cd4_13_HHNH %>% as.data.frame() %>% filter(padj < 0.01)) #353
 res_cd4_13_HHNH[order(res_cd4_13_HHNH$padj),]  %>% as.data.frame() %>% head(n = 1000) %>% 
-  write.csv(., './mystore/cartdata/data/HypoxiaDEGLists/CD4_day13_NHvsHH.csv')
+  write.csv(., '~/mystore/cartdata/data/HypoxiaDEGLists/CD4_day13_NHvsHH.csv')
 
 EnhancedVolcano(res_cd4_13_HHNH,
                 lab = rownames(res_cd4_13_HHNH),
@@ -137,7 +137,7 @@ EnhancedVolcano(res_cd4_13_HHNH,
 res_cd4_13_NNNH <- lfcShrink(day13_CD4_bulk, coef="hypoxia_NN_vs_NH", type="apeglm")
 cd4_13_NNNH <- nrow(res_cd4_13_NNNH %>% as.data.frame() %>% filter(padj < 0.01)) #583
 res_cd4_13_NNNH[order(res_cd4_13_NNNH$padj),]  %>% as.data.frame() %>% head(n = 1000) %>% 
-  write.csv(., './mystore/cartdata/data/HypoxiaDEGLists/CD4_day13_NHvsNN.csv')
+  write.csv(., '~/mystore/cartdata/data/HypoxiaDEGLists/CD4_day13_NHvsNN.csv')
 
 EnhancedVolcano(res_cd4_13_NNNH,
                 lab = rownames(res_cd4_13_NNNH),
@@ -148,7 +148,7 @@ EnhancedVolcano(res_cd4_13_NNNH,
 res_cd8_13_HHNH <- lfcShrink(day13_CD8_bulk, coef="hypoxia_HH_vs_NH", type="apeglm")
 cd8_13_HHNH <- nrow(res_cd8_13_HHNH %>% as.data.frame() %>% filter(padj < 0.01)) #482
 res_cd8_13_HHNH[order(res_cd8_13_HHNH$padj),]  %>% as.data.frame() %>% head(n = 1000) %>% 
-  write.csv(., './mystore/cartdata/data/HypoxiaDEGLists/CD8_day13_NHvsHH.csv')
+  write.csv(., '~/mystore/cartdata/data/HypoxiaDEGLists/CD8_day13_NHvsHH.csv')
 
 EnhancedVolcano(res_cd8_13_HHNH,
                 lab = rownames(res_cd8_13_HHNH),
@@ -159,7 +159,7 @@ EnhancedVolcano(res_cd8_13_HHNH,
 res_cd8_13_NNNH <- lfcShrink(day13_CD8_bulk, coef="hypoxia_NN_vs_NH", type="apeglm")
 cd8_13_NNNH <- nrow(res_cd8_13_NNNH %>% as.data.frame() %>% filter(padj < 0.01)) #625
 res_cd8_13_NNNH[order(res_cd8_13_NNNH$padj),]  %>% as.data.frame() %>% head(n = 1000) %>% 
-  write.csv(., './mystore/cartdata/data/HypoxiaDEGLists/CD8_day13_NHvsNN.csv')
+  write.csv(., '~/mystore/cartdata/data/HypoxiaDEGLists/CD8_day13_NHvsNN.csv')
 
 EnhancedVolcano(res_cd8_13_NNNH,
                 lab = rownames(res_cd8_13_NNNH),
@@ -327,7 +327,7 @@ day7_CD4_MBBz_bulk <- DESeq(day7_CD4_MBBz_bulk)
 
 res_day7_CD4_M1XX_bulk <- lfcShrink(day7_CD4_M1XX_bulk, coef="hypoxia_NN_vs_HH", type="apeglm")
 res_day7_CD4_M1XX_bulk[order(res_day7_CD4_M1XX_bulk$padj),]  %>% as.data.frame() %>% head(n = 1000)# %>% 
- # write.csv(., './mystore/cartdata/data/HypoxiaDEGLists/CD8_day7_NNvsHH.csv')
+ # write.csv(., '~/mystore/cartdata/data/HypoxiaDEGLists/CD8_day7_NNvsHH.csv')
 cd4_7_M1XXD <- rownames(res_day7_CD4_M1XX_bulk %>% as.data.frame() %>% filter(padj < 0.01))
 
 EnhancedVolcano(res_day7_CD4_M1XX_bulk,
@@ -338,7 +338,7 @@ EnhancedVolcano(res_day7_CD4_M1XX_bulk,
 
 res_day7_CD4_M28z_bulk <- lfcShrink(day7_CD4_M28z_bulk, coef="hypoxia_NN_vs_HH", type="apeglm")
 res_day7_CD4_M28z_bulk[order(res_day7_CD4_M28z_bulk$padj),]  %>% as.data.frame() %>% head(n = 1000)# %>% 
-# write.csv(., './mystore/cartdata/data/HypoxiaDEGLists/CD8_day7_NNvsHH.csv')
+# write.csv(., '~/mystore/cartdata/data/HypoxiaDEGLists/CD8_day7_NNvsHH.csv')
 cd4_7_M28zD <- rownames(res_day7_CD4_M28z_bulk %>% as.data.frame() %>% filter(padj < 0.01))
 EnhancedVolcano(res_day7_CD4_M28z_bulk,
                 lab = rownames(res_day7_CD4_M28z_bulk),
@@ -348,7 +348,7 @@ EnhancedVolcano(res_day7_CD4_M28z_bulk,
 
 res_day7_CD4_MBBz_bulk <- lfcShrink(day7_CD4_MBBz_bulk, coef="hypoxia_NN_vs_HH", type="apeglm")
 res_day7_CD4_MBBz_bulk[order(res_day7_CD4_MBBz_bulk$padj),]  %>% as.data.frame() %>% head(n = 1000)# %>% 
-# write.csv(., './mystore/cartdata/data/HypoxiaDEGLists/CD8_day7_NNvsHH.csv')
+# write.csv(., '~/mystore/cartdata/data/HypoxiaDEGLists/CD8_day7_NNvsHH.csv')
 cd4_7_MBBzD <- rownames(res_day7_CD4_MBBz_bulk %>% as.data.frame() %>% filter(padj < 0.01))
 EnhancedVolcano(res_day7_CD4_MBBz_bulk,
                 lab = rownames(res_day7_CD4_MBBz_bulk),
